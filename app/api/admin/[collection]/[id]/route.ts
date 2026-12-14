@@ -43,19 +43,19 @@ export async function PATCH(
       const parsed = trackInput.partial().parse(payload);
       const update: Record<string, unknown> = { ...parsed };
       if (parsed.slug) update.slug = slugify(parsed.slug);
-      const doc = await TrackModel.findByIdAndUpdate(id, update, { new: true }).lean();
+      const doc = await TrackModel.findByIdAndUpdate(id, update, { returnDocument: "after" }).lean();
       if (!doc) return NextResponse.json({ error: "Not found." }, { status: 404 });
       return NextResponse.json({ data: doc });
     }
     if (collection === "events") {
       const parsed = eventInput.partial().parse(payload);
-      const doc = await EventModel.findByIdAndUpdate(id, parsed, { new: true }).lean();
+      const doc = await EventModel.findByIdAndUpdate(id, parsed, { returnDocument: "after" }).lean();
       if (!doc) return NextResponse.json({ error: "Not found." }, { status: 404 });
       return NextResponse.json({ data: doc });
     }
     if (collection === "videos") {
       const parsed = videoInput.partial().parse(payload);
-      const doc = await VideoModel.findByIdAndUpdate(id, parsed, { new: true }).lean();
+      const doc = await VideoModel.findByIdAndUpdate(id, parsed, { returnDocument: "after" }).lean();
       if (!doc) return NextResponse.json({ error: "Not found." }, { status: 404 });
       return NextResponse.json({ data: doc });
     }

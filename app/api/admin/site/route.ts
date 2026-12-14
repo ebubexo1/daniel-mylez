@@ -37,7 +37,7 @@ export async function PUT(request: Request) {
     const doc = await SiteModel.findOneAndUpdate(
       { key: "main" },
       { ...parsed, key: "main" },
-      { new: true, upsert: true, setDefaultsOnInsert: true },
+      { returnDocument: "after", upsert: true, setDefaultsOnInsert: true },
     ).lean();
     return NextResponse.json({ data: doc });
   } catch (error) {

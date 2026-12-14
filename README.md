@@ -187,6 +187,18 @@ the first push; nothing secret should be staged. (If you prefer to keep using
 - Upload a photo and check the URL is on `res.cloudinary.com`.
 - Play a full song and a preview, search `/music`, heart something, open `/liked`.
 
+### Troubleshooting
+
+- **`querySrv ECONNREFUSED` locally, works in production** — some VPNs/DNS agents
+  point the OS resolver at `127.0.0.1`, which Node cannot query. Set
+  `MONGODB_DNS_SERVERS="8.8.8.8,1.1.1.1"` in `.env.local` (never in Vercel).
+  `node --env-file=.env.local scripts/check-db.mjs` prints the connection,
+  database name and document counts for a quick check.
+- **Import says "Could not reach MongoDB"** — Atlas IP allowlist, wrong password,
+  or the cluster is still provisioning. Wait 15 seconds and retry; the app retries
+  automatically instead of caching the failure.
+- **Uploads fail in production** — `CLOUDINARY_URL` is missing on Vercel.
+
 ### Things to know
 
 - Atlas **M0** is 512 MB — far more than text content needs. Keep the password long
