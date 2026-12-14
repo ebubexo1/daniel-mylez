@@ -133,6 +133,13 @@ Vercel's filesystem is read-only, so uploads must go to Cloudinary. The free pla
    *API Environment variable* (`cloudinary://API_KEY:API_SECRET@CLOUD_NAME`).
 2. In Vercel add `CLOUDINARY_URL` with that value (or the three separate
    `CLOUDINARY_*` values).
+3. Add the API key to a role with upload permission (**Settings → API Keys →
+   Assign role → Master Admin**) — a key without *create* rights fails with
+   `403 missing permissions`.
+
+Admin uploads are signed by `/api/admin/upload/sign` and posted **browser →
+Cloudinary**, so songs larger than Vercel's 4.5 MB function body limit work. The
+API secret stays server-side.
 
 Without it, text edits still work; only file uploads fail. The music already in
 `public/audio` is served by the deployment and does not need Cloudinary.
