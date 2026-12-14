@@ -128,6 +128,30 @@ function UploadField({
     setBusy(true);
     onError("");
     try {
+      const limitMb = kind === "audio" ? 30 : 6;
+      if (file.size > limitMb * 1024 * 1024) {
+        throw new Error(`File is too large. Maximum is ${limitMb}MB.`);
+      }
+
+      // Vercel caps API request bodies at 4.5 MB, so upload straight to
+      // Cloudinary with a short-lived signature. Falls back to the API route
+      // when Cloudinary is not configured (local development).
+      const signResponse = await fetch("/api/admin/upload/sign", { method: "POST" });
+      if (signResponse.ok) {
+        const sign = await signResponse.json();
+        const direct = new FormData();
+        direct.append("file", file);
+        direct.append("api_key", sign.apiKey);
+        direct.append("timestamp", String(sign.timestamp));
+        direct.append("folder", sign.folder);
+        direct.append("signature", sign.signature);
+        const response = await fetch(sign.uploadUrl, { method: "POST", body: direct });
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(json?.error?.message || "Upload failed.");
+        onChange(json.secure_url);
+        return;
+      }
+
       const form = new FormData();
       form.append("file", file);
       form.append("kind", kind);
