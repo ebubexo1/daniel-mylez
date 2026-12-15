@@ -30,7 +30,7 @@ export default async function AboutPage() {
 
       <section className="container-x grid gap-12 py-14 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:py-20">
         <div>
-          <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-line">
+          <div className="relative mx-auto max-w-sm overflow-hidden rounded-[1.25rem] border border-line">
             <Image
               src="/photos/daniel-portrait.jpg"
               alt="Daniel Mylez"
@@ -42,7 +42,7 @@ export default async function AboutPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
           </div>
 
-          <dl className="mt-8 divide-y divide-line border-y border-line text-[13px]">
+          <dl className="mt-8 divide-y divide-line border-y border-line text-[13.5px]">
             <div className="flex items-center justify-between py-3">
               <dt className="text-muted">Based in</dt>
               <dd className="text-cream/85">{site.location}</dd>
@@ -65,15 +65,15 @@ export default async function AboutPage() {
         <div>
           <div className="space-y-5">
             {site.bio.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} className="text-[14px] leading-[1.9] text-cream/80">
+              <p key={paragraph.slice(0, 24)} className="text-[14.5px] leading-[1.9] text-cream/80">
                 {paragraph}
               </p>
             ))}
           </div>
 
-          <div className="mt-10 card-surface rounded-2xl p-6">
+          <div className="mt-10 card-surface rounded-[1.25rem] p-6">
             <p className="eyebrow mb-3">Press & media</p>
-            <p className="text-[13px] leading-relaxed text-muted">{site.pressNote}</p>
+            <p className="text-[13.5px] leading-[1.7] text-muted">{site.pressNote}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-gold !py-2.5 !text-[12px]">
                 Press enquiry
@@ -91,15 +91,15 @@ export default async function AboutPage() {
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-line p-5">
+            <div className="rounded-[1.25rem] border border-line p-5">
               <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Ministry</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-cream/80">
+              <p className="mt-2 text-[13.5px] leading-[1.65] text-cream/80">
                 Worship nights, church services, conferences and youth events.
               </p>
             </div>
-            <div className="rounded-2xl border border-line p-5">
+            <div className="rounded-[1.25rem] border border-line p-5">
               <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Collaboration</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-cream/80">
+              <p className="mt-2 text-[13.5px] leading-[1.65] text-cream/80">
                 Features, songwriting, production and choir arrangements.
               </p>
             </div>

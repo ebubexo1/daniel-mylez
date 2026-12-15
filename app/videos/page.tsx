@@ -45,7 +45,7 @@ export default async function VideosPage() {
             ))}
           </div>
         ) : (
-          <div className="card-surface rounded-2xl p-8 text-center">
+          <div className="card-surface rounded-[1.25rem] p-8 text-center">
             <p className="font-display text-2xl text-cream">No videos up yet.</p>
             <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-muted">
               New visuals will appear here as soon as they are published.

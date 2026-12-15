@@ -17,7 +17,7 @@ export function LikedList({ tracks, artist }: { tracks: Track[]; artist: string 
 
   if (!likedTracks.length) {
     return (
-      <div className="card-surface rounded-2xl p-8 text-center md:p-12">
+      <div className="card-surface rounded-[1.25rem] p-8 text-center md:p-12">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-line bg-white/[0.03] text-muted">
           <HeartIcon size={22} />
         </span>

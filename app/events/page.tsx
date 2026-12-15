@@ -45,7 +45,7 @@ export default async function EventsPage() {
             ))}
           </div>
         ) : (
-          <div className="card-surface rounded-2xl p-8 text-center md:p-12">
+          <div className="card-surface rounded-[1.25rem] p-8 text-center md:p-12">
             <p className="font-display text-2xl text-cream">No public dates right now.</p>
             <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-muted">
               The calendar is open for services, concerts and conferences. Send the date, city and

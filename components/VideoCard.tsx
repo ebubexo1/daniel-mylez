@@ -10,7 +10,7 @@ export function VideoCard({ video, priority = false }: { video: VideoItem; prior
 
   return (
     <figure className="group">
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-surface-2">
+      <div className="relative aspect-video overflow-hidden rounded-[1.25rem] border border-line bg-surface-2 shadow-[0_30px_70px_-45px_rgba(0,0,0,0.9)]">
         {active ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
@@ -40,7 +40,7 @@ export function VideoCard({ video, priority = false }: { video: VideoItem; prior
           </button>
         )}
       </div>
-      <figcaption className="mt-3 text-[13px] text-cream/85">{video.title}</figcaption>
+      <figcaption className="mt-3 text-[13.5px] text-cream/85">{video.title}</figcaption>
     </figure>
   );
 }

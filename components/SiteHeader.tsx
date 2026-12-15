@@ -39,8 +39,8 @@ export function SiteHeader() {
             DM
           </span>
           <span className="leading-tight">
-            <span className="block text-[13px] font-semibold tracking-[0.16em] text-cream">DANIEL MYLEZ</span>
-            <span className="block text-[10px] tracking-[0.22em] text-muted">GOSPEL ARTIST</span>
+            <span className="block text-[13px] font-semibold tracking-[0.12em] text-cream">DANIEL MYLEZ</span>
+            <span className="block text-[9.5px] tracking-[0.2em] text-muted">GOSPEL ARTIST</span>
           </span>
         </Link>
 

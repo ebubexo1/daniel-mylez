@@ -53,11 +53,23 @@ export default async function TrackPage({ params }: Props) {
 
   return (
     <>
-      <section className="glow-gold border-b border-line">
+      <section className="relative isolate overflow-hidden border-b border-line">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <Image
+            src={track.cover}
+            alt=""
+            fill
+            sizes="100vw"
+            className="scale-125 object-cover opacity-30 blur-3xl"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/85 to-ink" />
+          <div className="glow-gold absolute inset-0 opacity-80" />
+        </div>
+
         <div className="container-x grid gap-10 py-12 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-14 md:py-16">
           <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute inset-0 -z-10 translate-y-4 rounded-3xl bg-gold/15 blur-2xl" />
-            <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/60">
+            <div className="absolute inset-0 -z-10 translate-y-6 rounded-[2rem] bg-gold/20 blur-3xl" />
+            <div className="overflow-hidden rounded-[1.6rem] border border-white/10 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]">
               <Image
                 src={track.cover}
                 alt={`${track.title} cover art`}
@@ -73,8 +85,8 @@ export default async function TrackPage({ params }: Props) {
             <p className="eyebrow mb-3">
               {track.releaseDate ? `Single · ${formatDate(track.releaseDate)}` : "Unreleased"}
             </p>
-            <h1 className="display text-[clamp(2.4rem,6vw,4.4rem)] text-cream">{track.title}</h1>
-            <p className="mt-3 text-[13px] text-muted">
+            <h1 className="display text-[clamp(2.6rem,6vw,4.8rem)] text-cream">{track.title}</h1>
+            <p className="mt-3 text-[13.5px] text-muted">
               {site.name}
               {track.genre ? ` · ${track.genre}` : ""}
               {track.album ? ` · ${track.album}` : ""}
@@ -114,8 +126,8 @@ export default async function TrackPage({ params }: Props) {
           {track.lyrics ? (
             <div className="whitespace-pre-line text-[14px] leading-[2] text-cream/85">{track.lyrics}</div>
           ) : (
-            <div className="rounded-2xl border border-line bg-surface/60 p-6">
-              <p className="text-[13.5px] leading-relaxed text-muted">
+            <div className="rounded-[1.25rem] border border-line bg-surface/60 p-6">
+              <p className="text-[14px] leading-[1.75] text-muted">
                 Lyrics for “{track.title}” are being prepared. For lyrics, chord charts or
                 permission to use the song in a service, send a message and the team will share
                 them.
@@ -129,7 +141,7 @@ export default async function TrackPage({ params }: Props) {
 
         <div>
           <p className="eyebrow mb-4">Release details</p>
-          <dl className="divide-y divide-line border-y border-line text-[13px]">
+          <dl className="divide-y divide-line border-y border-line text-[13.5px]">
             <div className="flex items-center justify-between py-3">
               <dt className="text-muted">Released</dt>
               <dd className="text-cream/85">{formatDate(track.releaseDate) || "To be announced"}</dd>

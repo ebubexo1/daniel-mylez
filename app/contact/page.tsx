@@ -20,7 +20,7 @@ export default async function ContactPage() {
             <br />
             <span className="italic text-gold-soft">something happen.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-[13.5px] leading-relaxed text-muted">
+          <p className="mt-5 max-w-xl text-[14.5px] leading-[1.7] text-muted">
             Services, concerts, conferences, features and press. The more detail you send, the
             faster the reply.
           </p>
@@ -29,16 +29,16 @@ export default async function ContactPage() {
 
       <section className="container-x grid gap-12 py-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:py-16">
         {site.bookingEmail ? (
-          <div className="card-surface rounded-2xl p-6 md:p-8">
+          <div className="card-surface rounded-[1.25rem] p-6 md:p-8">
             <BookingForm email={site.bookingEmail} whatsapp={site.whatsapp} artist={site.name} />
           </div>
         ) : (
-          <div className="card-surface rounded-2xl p-6 md:p-8">
+          <div className="card-surface rounded-[1.25rem] p-6 md:p-8">
             <p className="eyebrow mb-4">Enquiries</p>
             <p className="font-display text-2xl leading-tight text-cream">
               Booking details are being set up.
             </p>
-            <p className="mt-3 text-[13px] leading-relaxed text-muted">
+            <p className="mt-3 text-[14px] leading-[1.7] text-muted">
               A direct contact address will appear here soon. Until then, the socials below are
               the best way to stay close — live dates and booking details will be posted there
               first.
@@ -49,7 +49,7 @@ export default async function ContactPage() {
         <div className="space-y-8">
           <div>
             <p className="eyebrow mb-4">Direct</p>
-            <ul className="space-y-4 text-[13.5px]">
+            <ul className="space-y-4 text-[14px]">
               {site.bookingEmail ? (
                 <li className="flex items-center justify-between border-b border-line pb-3">
                   <span className="text-muted">Email</span>
@@ -94,7 +94,7 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-line p-5">
+          <div className="rounded-[1.25rem] border border-line p-5">
             <p className="text-[10px] uppercase tracking-[0.2em] text-muted">What to include</p>
             <ul className="mt-3 space-y-2 text-[12.5px] leading-relaxed text-cream/75">
               <li>· Date and start time</li>

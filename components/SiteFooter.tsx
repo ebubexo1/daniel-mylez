@@ -16,7 +16,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="display text-3xl text-cream">{site.name}</p>
-          <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-muted">{site.tagline}</p>
+          <p className="mt-3 max-w-sm text-[13.5px] leading-[1.7] text-muted">{site.tagline}</p>
           <div className="mt-6 flex flex-wrap items-center gap-2">
             {site.socials.map((social) => (
               <a
@@ -36,7 +36,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
         <div>
           <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">Explore</p>
-          <ul className="space-y-2 text-[13px] text-cream/80">
+          <ul className="space-y-2 text-[13.5px] text-cream/80">
             <li><Link href="/music" className="hover:text-gold-soft">Music</Link></li>
             <li><Link href="/videos" className="hover:text-gold-soft">Videos</Link></li>
             <li><Link href="/liked" className="hover:text-gold-soft">Liked</Link></li>
@@ -48,7 +48,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
         <div>
           <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">Contact</p>
-          <ul className="space-y-2 text-[13px] text-cream/80">
+          <ul className="space-y-2 text-[13.5px] text-cream/80">
             {site.bookingEmail ? (
               <li>
                 <a href={`mailto:${site.bookingEmail}`} className="hover:text-gold-soft">

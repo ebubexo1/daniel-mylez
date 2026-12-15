@@ -43,13 +43,13 @@ export default async function HomePage() {
               </p>
             ) : null}
 
-            <h1 className="display text-[clamp(3.4rem,10vw,7.2rem)] text-cream">
+            <h1 className="display text-[clamp(3.2rem,9vw,6.8rem)] text-cream">
               Daniel
               <br />
               <span className="italic text-gold-soft">Mylez</span>
             </h1>
 
-            <p className="mt-6 max-w-md text-[14px] leading-relaxed text-muted">
+            <p className="mt-6 max-w-md text-[15px] leading-[1.75] text-muted">
               Gospel music from Lagos — songs written for the congregation first, then for
               everywhere else. Listen to the catalogue, watch the videos, or enquire about a
               live appearance.
@@ -66,11 +66,11 @@ export default async function HomePage() {
             <dl className="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-6">
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-muted">Releases</dt>
-                <dd className="mt-1 font-display text-2xl text-cream">{tracks.length}</dd>
+                <dd className="mt-1 font-display text-2xl text-cream tabular-nums">{tracks.length}</dd>
               </div>
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-muted">Since</dt>
-                <dd className="mt-1 font-display text-2xl text-cream">
+                <dd className="mt-1 font-display text-2xl text-cream tabular-nums">
                   {formatYear(tracks[tracks.length - 1]?.releaseDate ?? "") || "2018"}
                 </dd>
               </div>
@@ -85,7 +85,7 @@ export default async function HomePage() {
             <div className="relative mx-auto w-full max-w-[30rem] animate-rise [animation-delay:120ms]">
               <div className="absolute inset-0 -z-10 translate-x-6 translate-y-6 rounded-full bg-gold/20 blur-3xl" />
               <div className="animate-spin-slow absolute left-1/2 top-1/2 -z-10 aspect-square w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[repeating-radial-gradient(circle_at_center,#1a1622_0_2px,#0b0910_2px_5px)] opacity-90" />
-              <div className="relative overflow-hidden rounded-[1.4rem] border border-white/10 shadow-2xl shadow-black/60">
+              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 shadow-[0_50px_120px_-50px_rgba(0,0,0,0.95)]">
                 <Image
                   src={latest.cover}
                   alt={`${latest.title} cover art`}
@@ -94,16 +94,16 @@ export default async function HomePage() {
                   priority
                   className="h-auto w-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 to-transparent p-5">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-gold-soft">Latest release</p>
-                    <p className="mt-1 font-display text-xl text-cream">{latest.title}</p>
-                    <p className="text-[11px] text-muted">{formatDate(latest.releaseDate)}</p>
-                  </div>
-                  <span className="rounded-full border border-white/20 bg-black/30 px-2.5 py-1 text-[9px] uppercase tracking-[0.15em] text-cream/80">
-                    {isPreviewAudio(latest.audio) ? "30s preview" : "Full song"}
-                  </span>
+              </div>
+              <div className="mt-4 flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-gold-soft">Latest release</p>
+                  <p className="mt-1 font-display text-xl leading-tight text-cream">{latest.title}</p>
+                  <p className="text-[11px] text-muted">{formatDate(latest.releaseDate)}</p>
                 </div>
+                <span className="rounded-full border border-line bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.15em] text-cream/70">
+                  {isPreviewAudio(latest.audio) ? "30s preview" : "Full song"}
+                </span>
               </div>
             </div>
           ) : null}
@@ -177,7 +177,7 @@ export default async function HomePage() {
           </div>
           <div className="space-y-4">
             {site.bio.slice(0, 2).map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} className="text-[13.5px] leading-[1.85] text-muted">
+              <p key={paragraph.slice(0, 24)} className="text-[14.5px] leading-[1.85] text-muted">
                 {paragraph}
               </p>
             ))}
@@ -225,7 +225,7 @@ export default async function HomePage() {
                 ))}
               </div>
             ) : (
-              <div className="card-surface rounded-2xl p-6">
+              <div className="card-surface rounded-[1.25rem] p-6">
                 <p className="text-[13.5px] leading-relaxed text-muted">
                   Planning a service, concert or conference? Send the date, city and what you
                   have in mind — you&apos;ll get a reply with availability and rider.
@@ -238,7 +238,7 @@ export default async function HomePage() {
             )}
           </div>
 
-          <div className="card-surface relative overflow-hidden rounded-2xl p-6 md:p-7">
+          <div className="card-surface relative overflow-hidden rounded-[1.25rem] p-6 md:p-7">
             <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/10 blur-2xl" />
             <p className="eyebrow mb-4">Booking</p>
             <p className="font-display text-2xl leading-tight text-cream">Bring the songs to your room.</p>

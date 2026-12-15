@@ -42,7 +42,7 @@ export function CatalogueList({ tracks, artist }: { tracks: Track[]; artist: str
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search songs, albums, years…"
-            className="field !pl-10"
+            className="search-field"
             type="search"
           />
         </label>
@@ -51,12 +51,12 @@ export function CatalogueList({ tracks, artist }: { tracks: Track[]; artist: str
         </p>
       </div>
 
-      <div className="mb-3 hidden grid-cols-[2.4rem_3rem_1fr_auto_auto] gap-4 px-3 text-[9px] uppercase tracking-[0.2em] text-muted/60 sm:grid">
+      <div className="mb-3 hidden grid-cols-[2.4rem_3rem_1fr_auto_auto] gap-4 px-3 text-[9px] uppercase tracking-[0.2em] text-muted/60 sm:grid md:grid-cols-[2.4rem_3rem_minmax(0,1fr)_14rem_8rem]">
         <span>#</span>
         <span />
         <span>Title</span>
         <span>Album</span>
-        <span>Time</span>
+        <span className="text-right">Time</span>
       </div>
 
       <div className="border-t border-line pt-2">

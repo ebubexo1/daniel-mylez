@@ -32,7 +32,7 @@ export default async function MusicPage() {
                 <br />
                 <span className="italic text-gold-soft">in one place.</span>
               </h1>
-              <p className="mt-4 max-w-xl text-[13.5px] leading-relaxed text-muted">
+              <p className="mt-4 max-w-xl text-[14.5px] leading-[1.7] text-muted">
                 {tracks.length} releases, {years[years.length - 1] ?? "2018"}–{years[0] ?? "today"}. Play a
                 track and keep browsing — the music follows you around the site.
               </p>
@@ -56,10 +56,10 @@ export default async function MusicPage() {
       <section className="container-x py-10 md:py-14">
         <CatalogueList tracks={tracks} artist={site.name} />
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface/60 p-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[1.25rem] border border-line bg-surface/60 p-6">
           <div>
             <p className="font-display text-xl text-cream">Need a song for a service or event?</p>
-            <p className="mt-1 text-[12.5px] text-muted">
+            <p className="mt-1 text-[13px] text-muted">
               Instrumentals, keys and lyrics are available on request for ministry use.
             </p>
           </div>

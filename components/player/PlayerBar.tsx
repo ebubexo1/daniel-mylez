@@ -53,9 +53,23 @@ export function PlayerBar() {
     <>
       <QueuePanel open={queueOpen} onClose={() => setQueueOpen(false)} />
 
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line glass">
+      <div className="fixed inset-x-0 bottom-0 z-50 isolate overflow-hidden border-t border-line glass">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <Image
+            src={current.cover}
+            alt=""
+            fill
+            sizes="100vw"
+            className="scale-110 object-cover opacity-25 blur-2xl"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/55 to-ink/85" />
+        </div>
+
         <div className="h-0.5 w-full bg-line/60">
-          <div className="h-full bg-gold transition-[width] duration-150" style={{ width: `${progress}%` }} />
+          <div
+            className="h-full bg-gradient-to-r from-gold to-gold-soft shadow-[0_0_12px_rgba(217,178,95,0.55)] transition-[width] duration-150"
+            style={{ width: `${progress}%` }}
+          />
         </div>
 
         <div className="container-x flex items-center gap-2 py-2.5 md:gap-4 md:py-3">
@@ -95,7 +109,7 @@ export function PlayerBar() {
               </button>
               <button
                 onClick={toggle}
-                className="grid h-9 w-9 place-items-center rounded-full bg-cream text-ink transition hover:bg-gold-soft"
+                className="grid h-9 w-9 place-items-center rounded-full bg-cream text-ink transition hover:scale-[1.04] hover:bg-gold-soft"
                 aria-label={playing ? "Pause" : "Play"}
               >
                 {playing ? <PauseIcon size={15} /> : <PlayIcon size={15} />}
