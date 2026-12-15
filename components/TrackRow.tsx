@@ -108,9 +108,11 @@ export function TrackRow({
             Apple
           </a>
         ) : null}
-        <span className="hidden text-[11px] tabular-nums text-muted sm:inline">
-          {formatDuration(track.durationMs)}
-        </span>
+        {track.durationMs > 0 ? (
+          <span className="hidden text-[11px] tabular-nums text-muted sm:inline">
+            {formatDuration(track.durationMs)}
+          </span>
+        ) : null}
       </div>
     </div>
   );

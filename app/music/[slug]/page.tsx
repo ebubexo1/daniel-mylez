@@ -83,7 +83,7 @@ export default async function TrackPage({ params }: Props) {
 
           <div className="flex flex-col justify-center">
             <p className="eyebrow mb-3">
-              {track.releaseDate ? `Single · ${formatDate(track.releaseDate)}` : "Unreleased"}
+              {track.releaseDate ? `Single · ${formatDate(track.releaseDate)}` : "Single"}
             </p>
             <h1 className="display text-[clamp(2.6rem,6vw,4.8rem)] text-cream">{track.title}</h1>
             <p className="mt-3 text-[13.5px] text-muted">

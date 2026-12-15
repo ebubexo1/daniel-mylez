@@ -100,12 +100,14 @@ export function ReleaseCard({
             {track.title}
           </Link>
           <p className="mt-1 truncate text-[11.5px] text-muted">
-            {track.releaseDate ? `Single · ${formatYear(track.releaseDate)}` : "Unreleased"}
+            {track.releaseDate ? `Single · ${formatYear(track.releaseDate)}` : "Single"}
           </p>
         </div>
-        <span className="mt-1 text-[10px] tabular-nums text-muted/70">
-          {formatDuration(track.durationMs)}
-        </span>
+        {track.durationMs > 0 ? (
+          <span className="mt-1 text-[10px] tabular-nums text-muted/70">
+            {formatDuration(track.durationMs)}
+          </span>
+        ) : null}
       </div>
     </article>
   );
