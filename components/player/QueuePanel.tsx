@@ -85,7 +85,7 @@ export function QueuePanel({ open, onClose }: { open: boolean; onClose: () => vo
                     {formatDuration(track.durationMs)}
                   </span>
 
-                  <div className="flex flex-col md:opacity-0 md:transition md:group-hover:opacity-100">
+                  <div className="hidden flex-col md:flex md:opacity-0 md:transition md:group-hover:opacity-100">
                     <button
                       onClick={() => moveInQueue(position, position - 1)}
                       disabled={position === 0}
