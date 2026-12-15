@@ -273,7 +273,7 @@ export default async function HomePage() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted hover:border-gold/50 hover:text-gold-soft"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted hover:border-gold/50 hover:text-gold-soft"
                     aria-label={social.label}
                   >
                     {social.label.toLowerCase().includes("instagram") ? (
