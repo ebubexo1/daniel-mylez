@@ -34,9 +34,9 @@ export function QueuePanel({ open, onClose }: { open: boolean; onClose: () => vo
           <button
             onClick={onClose}
             aria-label="Close queue"
-            className="rounded-full p-1.5 text-muted transition hover:bg-white/5 hover:text-cream"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition hover:bg-white/5 hover:text-cream active:scale-95"
           >
-            <CloseIcon size={16} />
+            <CloseIcon size={17} />
           </button>
         </header>
 
@@ -85,12 +85,12 @@ export function QueuePanel({ open, onClose }: { open: boolean; onClose: () => vo
                     {formatDuration(track.durationMs)}
                   </span>
 
-                  <div className="flex flex-col opacity-0 transition group-hover:opacity-100">
+                  <div className="flex flex-col md:opacity-0 md:transition md:group-hover:opacity-100">
                     <button
                       onClick={() => moveInQueue(position, position - 1)}
                       disabled={position === 0}
                       aria-label={`Move ${track.title} up`}
-                      className="rounded p-0.5 text-muted hover:text-cream disabled:opacity-20"
+                      className="rounded p-1 text-muted hover:text-cream disabled:opacity-20"
                     >
                       <ChevronUpIcon size={13} />
                     </button>
@@ -98,7 +98,7 @@ export function QueuePanel({ open, onClose }: { open: boolean; onClose: () => vo
                       onClick={() => moveInQueue(position, position + 1)}
                       disabled={position === queue.length - 1}
                       aria-label={`Move ${track.title} down`}
-                      className="rounded p-0.5 text-muted hover:text-cream disabled:opacity-20"
+                      className="rounded p-1 text-muted hover:text-cream disabled:opacity-20"
                     >
                       <ChevronDownIcon size={13} />
                     </button>
@@ -110,7 +110,8 @@ export function QueuePanel({ open, onClose }: { open: boolean; onClose: () => vo
         </ul>
 
         <footer className="border-t border-line px-4 py-2.5 text-[10px] text-muted/60">
-          Click a track to jump to it. Arrows reorder the queue.
+          <span className="md:hidden">Tap a track to jump to it.</span>
+          <span className="hidden md:inline">Click a track to jump to it. Arrows reorder the queue.</span>
         </footer>
       </aside>
     </>

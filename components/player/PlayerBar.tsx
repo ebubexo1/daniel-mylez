@@ -53,7 +53,7 @@ export function PlayerBar() {
     <>
       <QueuePanel open={queueOpen} onClose={() => setQueueOpen(false)} />
 
-      <div className="fixed inset-x-0 bottom-0 z-50 isolate overflow-hidden border-t border-line glass">
+      <div className="fixed inset-x-0 bottom-0 z-50 isolate overflow-hidden border-t border-line glass pb-[env(safe-area-inset-bottom)]">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <Image
             src={current.cover}
@@ -65,14 +65,14 @@ export function PlayerBar() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/55 to-ink/85" />
         </div>
 
-        <div className="h-0.5 w-full bg-line/60">
+        <div className="h-[3px] w-full bg-line/60 md:h-0.5">
           <div
             className="h-full bg-gradient-to-r from-gold to-gold-soft shadow-[0_0_12px_rgba(217,178,95,0.55)] transition-[width] duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        <div className="container-x flex items-center gap-2 py-2.5 md:gap-4 md:py-3">
+        <div className="container-x flex items-center gap-1 py-2 md:gap-4 md:py-3">
           <Link
             href={`/music/${current.slug}`}
             className="group flex min-w-0 flex-1 items-center gap-2.5 md:w-60 md:flex-none"
@@ -94,7 +94,7 @@ export function PlayerBar() {
                 onClick={toggleShuffle}
                 aria-label={shuffle ? "Shuffle on" : "Shuffle off"}
                 aria-pressed={shuffle}
-                className={`hidden rounded-full p-2 transition sm:block ${
+                className={`hidden rounded-full p-2 transition md:block ${
                   shuffle ? "text-gold" : "text-cream/70 hover:text-cream"
                 }`}
               >
@@ -102,30 +102,30 @@ export function PlayerBar() {
               </button>
               <button
                 onClick={previous}
-                className="rounded-full p-2 text-cream/80 transition hover:bg-white/5 hover:text-cream"
+                className="hidden rounded-full p-2 text-cream/80 transition hover:bg-white/5 hover:text-cream md:block"
                 aria-label="Previous track"
               >
                 <PrevIcon size={17} />
               </button>
               <button
                 onClick={toggle}
-                className="grid h-9 w-9 place-items-center rounded-full bg-cream text-ink transition hover:scale-[1.04] hover:bg-gold-soft"
+                className="grid h-11 w-11 place-items-center rounded-full bg-cream text-ink transition hover:scale-[1.04] hover:bg-gold-soft active:scale-95 md:h-9 md:w-9"
                 aria-label={playing ? "Pause" : "Play"}
               >
                 {playing ? <PauseIcon size={15} /> : <PlayIcon size={15} />}
               </button>
               <button
                 onClick={next}
-                className="rounded-full p-2 text-cream/80 transition hover:bg-white/5 hover:text-cream"
+                className="grid h-11 w-11 place-items-center rounded-full text-cream/80 transition hover:bg-white/5 hover:text-cream active:scale-95 md:h-auto md:w-auto md:p-2"
                 aria-label="Next track"
               >
-                <NextIcon size={17} />
+                <NextIcon size={18} />
               </button>
               <button
                 onClick={cycleRepeat}
                 aria-label={repeatLabel}
                 title={repeatLabel}
-                className={`hidden rounded-full p-2 transition sm:block ${
+                className={`hidden rounded-full p-2 transition md:block ${
                   repeat === "off" ? "text-cream/70 hover:text-cream" : "text-gold"
                 }`}
               >
@@ -153,7 +153,7 @@ export function PlayerBar() {
               onClick={() => toggleLike(current.id)}
               aria-label={liked ? `Remove ${current.title} from liked` : `Like ${current.title}`}
               aria-pressed={liked}
-              className={`rounded-full p-2 transition ${
+              className={`hidden rounded-full p-2 transition md:block ${
                 liked ? "text-gold" : "text-cream/70 hover:text-cream"
               }`}
             >
@@ -163,11 +163,11 @@ export function PlayerBar() {
               onClick={() => setQueueOpen((value) => !value)}
               aria-label="Queue"
               aria-expanded={queueOpen}
-              className={`rounded-full p-2 transition ${
+              className={`grid h-11 w-11 place-items-center rounded-full transition active:scale-95 md:h-auto md:w-auto md:p-2 ${
                 queueOpen ? "text-gold" : "text-cream/70 hover:text-cream"
               }`}
             >
-              <QueueIcon size={17} />
+              <QueueIcon size={18} />
             </button>
 
             <div className="hidden items-center gap-2 md:flex">
@@ -203,21 +203,29 @@ export function PlayerBar() {
           </div>
         </div>
 
-        <div className="container-x pb-2.5 md:hidden">
-          <div className="flex items-center gap-2 text-[10px] tabular-nums text-muted">
-            <span>{formatDuration(time * 1000)}</span>
-            <input
-              type="range"
-              min={0}
-              max={Math.max(total, 1)}
-              step={0.5}
-              value={Math.min(time, total || 1)}
-              onChange={(event) => seek(Number(event.target.value))}
-              className="range-gold flex-1"
-              aria-label="Seek"
-            />
-            <span>{formatDuration(total * 1000)}</span>
-          </div>
+        <div className="container-x flex items-center gap-2 pb-2 md:hidden">
+          <span className="text-[10px] tabular-nums text-muted">{formatDuration(time * 1000)}</span>
+          <input
+            type="range"
+            min={0}
+            max={Math.max(total, 1)}
+            step={0.5}
+            value={Math.min(time, total || 1)}
+            onChange={(event) => seek(Number(event.target.value))}
+            className="range-gold min-w-0 flex-1"
+            aria-label="Seek"
+          />
+          <span className="text-[10px] tabular-nums text-muted">{formatDuration(total * 1000)}</span>
+          <button
+            onClick={() => toggleLike(current.id)}
+            aria-label={liked ? `Remove ${current.title} from liked` : `Like ${current.title}`}
+            aria-pressed={liked}
+            className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition active:scale-90 ${
+              liked ? "text-gold" : "text-cream/70 hover:text-cream"
+            }`}
+          >
+            <HeartIcon size={17} filled={liked} />
+          </button>
         </div>
       </div>
     </>

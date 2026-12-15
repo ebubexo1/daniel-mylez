@@ -66,8 +66,8 @@ export default async function TrackPage({ params }: Props) {
           <div className="glow-gold absolute inset-0 opacity-80" />
         </div>
 
-        <div className="container-x grid gap-10 py-12 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-14 md:py-16">
-          <div className="relative mx-auto w-full max-w-sm">
+        <div className="container-x grid gap-8 py-8 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-14 md:py-16">
+          <div className="relative mx-auto w-full max-w-[17.5rem] sm:max-w-sm">
             <div className="absolute inset-0 -z-10 translate-y-6 rounded-[2rem] bg-gold/20 blur-3xl" />
             <div className="overflow-hidden rounded-[1.6rem] border border-white/10 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]">
               <Image
@@ -85,7 +85,7 @@ export default async function TrackPage({ params }: Props) {
             <p className="eyebrow mb-3">
               {track.releaseDate ? `Single · ${formatDate(track.releaseDate)}` : "Single"}
             </p>
-            <h1 className="display text-[clamp(2.6rem,6vw,4.8rem)] text-cream">{track.title}</h1>
+            <h1 className="display text-[clamp(2.2rem,7.4vw,4.8rem)] break-words text-cream">{track.title}</h1>
             <p className="mt-3 text-[13.5px] text-muted">
               {site.name}
               {track.genre ? ` · ${track.genre}` : ""}

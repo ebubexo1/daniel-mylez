@@ -26,6 +26,10 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
     <header
       className={cn(
@@ -34,7 +38,7 @@ export function SiteHeader() {
       )}
     >
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-3">
+        <Link href="/" className="group flex min-h-11 items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/40 bg-gold/10 font-display text-[13px] tracking-tight text-gold-soft">
             DM
           </span>
@@ -49,6 +53,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname.startsWith(link.href) ? "page" : undefined}
               className={cn(
                 "link-underline text-[13px] transition-colors",
                 pathname.startsWith(link.href) ? "text-gold-soft" : "text-cream/75 hover:text-cream",
@@ -72,7 +77,7 @@ export function SiteHeader() {
 
         <button
           onClick={() => setOpen((value) => !value)}
-          className="rounded-full border border-line p-2 text-cream md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-line text-cream md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -81,22 +86,30 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-line bg-ink/95 md:hidden">
+        <div className="border-t border-line bg-ink/95 backdrop-blur md:hidden">
           <nav className="container-x flex flex-col py-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line/60 py-3 text-sm text-cream/85 last:border-none"
+                aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+                className={cn(
+                  "flex min-h-12 items-center border-b border-line/60 py-3 text-[15px]",
+                  pathname.startsWith(link.href) ? "text-gold-soft" : "text-cream/85",
+                )}
               >
                 {link.label}
               </Link>
             ))}
-            <Link href="/liked" onClick={() => setOpen(false)} className="border-b border-line/60 py-3 text-sm text-cream/85">
+            <Link
+              href="/liked"
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center border-b border-line/60 py-3 text-[15px] text-cream/85"
+            >
               Liked songs
             </Link>
-            <Link href="/music" onClick={() => setOpen(false)} className="btn-gold my-4 w-full">
+            <Link href="/music" onClick={() => setOpen(false)} className="btn-gold my-3 w-full">
               Listen now
             </Link>
           </nav>

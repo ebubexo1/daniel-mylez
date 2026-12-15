@@ -57,7 +57,7 @@ export function ReleaseCard({
               fill
               priority={priority}
               sizes={size === "lg" ? "(max-width: 768px) 100vw, 520px" : "(max-width: 768px) 50vw, 260px"}
-              className="object-cover transition duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              className="zoom-hover object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
           </div>
@@ -66,22 +66,22 @@ export function ReleaseCard({
         <button
           onClick={start}
           aria-label={isCurrent && playing ? `Pause ${track.title}` : `Play ${track.title}`}
-          className={`absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-gold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.85)] transition hover:scale-105 hover:bg-gold-soft ${
+          className={`absolute bottom-3 right-3 grid h-12 w-12 place-items-center rounded-full bg-gold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.85)] transition hover:scale-105 hover:bg-gold-soft active:scale-95 md:h-11 md:w-11 ${
             isCurrent ? "" : "reveal-hover"
           }`}
         >
-          {isCurrent && playing ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
+          {isCurrent && playing ? <PauseIcon size={17} /> : <PlayIcon size={17} />}
         </button>
 
         <button
           onClick={() => toggleLike(track.id)}
           aria-label={liked ? `Remove ${track.title} from liked` : `Like ${track.title}`}
           aria-pressed={liked}
-          className={`absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-black/45 backdrop-blur-md transition hover:bg-black/70 ${
+          className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-black/45 backdrop-blur-md transition hover:bg-black/70 active:scale-95 md:h-8 md:w-8 ${
             liked ? "text-gold" : "text-cream/85"
           }`}
         >
-          <HeartIcon size={15} filled={liked} />
+          <HeartIcon size={16} filled={liked} />
         </button>
 
         {track.featured ? (
@@ -91,23 +91,23 @@ export function ReleaseCard({
         ) : null}
       </div>
 
-      <div className="mt-3.5 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <Link
-            href={`/music/${track.slug}`}
-            className="block truncate text-[14px] font-medium tracking-[-0.01em] text-cream transition hover:text-gold-soft"
-          >
-            {track.title}
-          </Link>
-          <p className="mt-1 truncate text-[11.5px] text-muted">
+      <div className="mt-3.5 min-w-0">
+        <Link
+          href={`/music/${track.slug}`}
+          className="block truncate text-[13.5px] font-medium tracking-[-0.01em] text-cream transition hover:text-gold-soft sm:text-[14px]"
+        >
+          {track.title}
+        </Link>
+        <p className="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted sm:text-[11.5px]">
+          <span className="truncate">
             {track.releaseDate ? `Single · ${formatYear(track.releaseDate)}` : "Single"}
-          </p>
-        </div>
-        {track.durationMs > 0 ? (
-          <span className="mt-1 text-[10px] tabular-nums text-muted/70">
-            {formatDuration(track.durationMs)}
           </span>
-        ) : null}
+          {track.durationMs > 0 ? (
+            <span className="shrink-0 tabular-nums text-muted/70">
+              {formatDuration(track.durationMs)}
+            </span>
+          ) : null}
+        </p>
       </div>
     </article>
   );

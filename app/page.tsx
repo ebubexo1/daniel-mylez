@@ -34,7 +34,7 @@ export default async function HomePage() {
     <>
       {/* HERO */}
       <section className="glow-gold grain relative overflow-hidden">
-        <div className="container-x grid items-center gap-12 pb-16 pt-12 md:min-h-[calc(100svh-4rem)] md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:pb-24 md:pt-16">
+        <div className="container-x grid items-center gap-10 pb-12 pt-8 md:min-h-[calc(100svh-4rem)] md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:pb-24 md:pt-16">
           <div className="animate-rise">
             {latest ? (
               <p className="eyebrow mb-5 flex items-center gap-3">
@@ -55,7 +55,7 @@ export default async function HomePage() {
               live appearance.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 grid gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               {featuredPlayer ? <PlayFeatured track={featuredPlayer} list={latestQueue} /> : null}
               <Link href="/music" className="btn-ghost">
                 Explore the catalogue
@@ -63,7 +63,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <dl className="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-6">
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-6 md:mt-12">
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-muted">Releases</dt>
                 <dd className="mt-1 font-display text-2xl text-cream tabular-nums">{tracks.length}</dd>

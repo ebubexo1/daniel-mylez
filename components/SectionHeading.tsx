@@ -24,7 +24,7 @@ export function SectionHeading({
       {action && actionHref ? (
         <Link
           href={actionHref}
-          className="group inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.18em] text-muted transition hover:text-gold-soft"
+          className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[12px] uppercase tracking-[0.18em] text-muted transition hover:text-gold-soft"
         >
           {action}
           <ArrowIcon size={14} className="transition-transform group-hover:translate-x-1" />

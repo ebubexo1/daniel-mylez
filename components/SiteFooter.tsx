@@ -24,7 +24,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition hover:border-gold/50 hover:text-gold-soft"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition hover:border-gold/50 hover:text-gold-soft"
                 aria-label={social.label}
                 title={social.label}
               >
@@ -36,13 +36,13 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
         <div>
           <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">Explore</p>
-          <ul className="space-y-2 text-[13.5px] text-cream/80">
-            <li><Link href="/music" className="hover:text-gold-soft">Music</Link></li>
-            <li><Link href="/videos" className="hover:text-gold-soft">Videos</Link></li>
-            <li><Link href="/liked" className="hover:text-gold-soft">Liked</Link></li>
-            <li><Link href="/about" className="hover:text-gold-soft">About</Link></li>
-            <li><Link href="/events" className="hover:text-gold-soft">Events</Link></li>
-            <li><Link href="/contact" className="hover:text-gold-soft">Bookings</Link></li>
+          <ul className="space-y-0.5 text-[13.5px] text-cream/80">
+            <li><Link href="/music" className="inline-flex min-h-10 items-center hover:text-gold-soft">Music</Link></li>
+            <li><Link href="/videos" className="inline-flex min-h-10 items-center hover:text-gold-soft">Videos</Link></li>
+            <li><Link href="/liked" className="inline-flex min-h-10 items-center hover:text-gold-soft">Liked</Link></li>
+            <li><Link href="/about" className="inline-flex min-h-10 items-center hover:text-gold-soft">About</Link></li>
+            <li><Link href="/events" className="inline-flex min-h-10 items-center hover:text-gold-soft">Events</Link></li>
+            <li><Link href="/contact" className="inline-flex min-h-10 items-center hover:text-gold-soft">Bookings</Link></li>
           </ul>
         </div>
 
